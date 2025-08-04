@@ -8,6 +8,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "./components/ThemeProvider";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+import BackgroundDemo from "./components/BackgroundDemo";
+import { LoadingStatesDemo } from "./components/LoadingStatesDemo";
+import { EnhancedRegistrationForm } from "./components/EnhancedRegistrationForm";
 import Lenis from "lenis";
 
 const App = () => {
@@ -41,6 +44,9 @@ const App = () => {
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/demo" element={<BackgroundDemo />} />
+              <Route path="/loading-demo" element={<LoadingStatesDemo />} />
+              <Route path="/enhanced-form" element={<EnhancedRegistrationForm />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, UserPlus } from "lucide-react";
-import { ThemeSwitch } from "./ThemeSwitch";
+import { useDeviceCapabilities } from "./ResponsiveCyberpunkWrapper";
 
 interface NavbarProps {
   onOpenRegistration: () => void;
@@ -24,6 +24,7 @@ const scrollToSection = (href: string) => {
 export function Navbar({ onOpenRegistration }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const deviceCapabilities = useDeviceCapabilities();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,49 +36,61 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
 
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      initial={deviceCapabilities.prefersReducedMotion ? {} : { y: -100 }}
+      animate={deviceCapabilities.prefersReducedMotion ? {} : { y: 0 }}
+      transition={deviceCapabilities.prefersReducedMotion ? {} : { duration: 0.6 }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-black/80 backdrop-blur-md border-b border-white/10"
-          : "bg-transparent"
+          ? `glassmorphism border-b border-cyberpunk-cyan/20 ${deviceCapabilities.isMobile ? 'cyberpunk-responsive' : ''}`
+          : `bg-cyberpunk-space/30 ${deviceCapabilities.supportsBackdropFilter ? 'backdrop-blur-sm' : 'bg-cyberpunk-space/80'}`
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center space-x-3"
+            whileHover={deviceCapabilities.prefersReducedMotion ? {} : { scale: 1.05 }}
+            className={`flex items-center space-x-3 group ${deviceCapabilities.isMobile ? 'touch-friendly' : ''}`}
           >
             {/* Skill Development Club Logo */}
-            <div className="w-10 h-10 bg-gradient-to-r from-hackathon-blue to-hackathon-purple rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xs">SDC</span>
+            <div className={`w-10 h-10 bg-gradient-to-r from-cyberpunk-cyan to-cyberpunk-magenta rounded-lg flex items-center justify-center transition-all duration-300 ${
+              deviceCapabilities.prefersReducedMotion ? '' : 'shadow-neon-cyan group-hover:shadow-neon-lg'
+            } ${deviceCapabilities.isMobile ? 'neon-responsive' : ''}`}>
+              <span className="text-cyberpunk-dark font-orbitron font-bold text-xs">SDC</span>
             </div>
             {/* SSIT Logo */}
-            <div className="w-10 h-10 bg-gradient-to-r from-hackathon-green to-hackathon-blue rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xs">SSIT</span>
+            <div className={`w-10 h-10 bg-gradient-to-r from-cyberpunk-green to-cyberpunk-blue rounded-lg flex items-center justify-center transition-all duration-300 ${
+              deviceCapabilities.prefersReducedMotion ? '' : 'shadow-neon-green group-hover:shadow-neon-lg'
+            } ${deviceCapabilities.isMobile ? 'neon-responsive' : ''}`}>
+              <span className="text-cyberpunk-dark font-orbitron font-bold text-xs">SSIT</span>
             </div>
             <div className="hidden sm:block">
-              <div className="text-white font-poppins font-semibold text-lg">
+              <div className={`text-cyberpunk-ghost font-orbitron font-semibold transition-all duration-300 ${
+                deviceCapabilities.isMobile ? 'text-base' : 'text-lg'
+              } ${
+                deviceCapabilities.prefersReducedMotion ? '' : 'text-shadow-neon-cyan group-hover:text-shadow-neon-lg'
+              } ${deviceCapabilities.isMobile ? 'neon-responsive' : ''}`}>
                 HackHertz
               </div>
-              <div className="text-white/70 font-inter text-xs">
+              <div className="text-cyberpunk-muted font-inter text-xs">
                 Shree Swaminarayan Institute of Technology
               </div>
             </div>
           </motion.div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
-            {navItems.map((item) => (
+          <div className="hidden lg:flex items-center space-x-2">
+            {navItems.map((item, index) => (
               <motion.button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
                 whileHover={{ scale: 1.05 }}
-                className="text-white/80 hover:text-white text-sm font-medium transition-all duration-300 hover:bg-white/10 px-3 py-2 rounded-lg"
+                whileTap={{ scale: 0.95 }}
+                className="relative text-cyberpunk-ghost/80 hover:text-cyberpunk-cyan text-sm font-orbitron font-medium transition-all duration-300 px-4 py-2 rounded-lg border border-transparent hover:border-cyberpunk-cyan/30 hover:shadow-neon-sm hover:bg-cyberpunk-dark/20 group"
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
-                {item.name}
+                <span className="relative z-10">{item.name}</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-cyberpunk-cyan/10 to-cyberpunk-magenta/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </motion.button>
             ))}
           </div>
@@ -91,7 +104,7 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="hidden sm:flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+              className="hidden sm:flex items-center space-x-2 bg-cyberpunk-green/20 border border-cyberpunk-green/40 hover:bg-cyberpunk-green/30 hover:border-cyberpunk-green/60 text-cyberpunk-green px-4 py-2 rounded-full text-sm font-orbitron font-medium transition-all duration-300 hover:shadow-neon-green"
             >
               <span>📱</span>
               <span>WhatsApp</span>
@@ -102,23 +115,31 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
               onClick={onOpenRegistration}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="gradient-primary text-white px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 hover:shadow-lg hover:shadow-hackathon-blue/25 flex items-center space-x-2"
+              className="relative gradient-primary text-cyberpunk-dark px-6 py-2 rounded-full font-orbitron font-semibold text-sm transition-all duration-300 hover:shadow-neon-cyan flex items-center space-x-2 overflow-hidden group"
             >
-              <UserPlus className="h-4 w-4" />
-              <span>Register</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-cyberpunk-cyan to-cyberpunk-magenta opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
+              <UserPlus className="h-4 w-4 relative z-10" />
+              <span className="relative z-10">Register</span>
             </motion.button>
 
             {/* Mobile Menu Button */}
-            <button
+            <motion.button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden text-white p-2"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="lg:hidden text-cyberpunk-cyan p-2 border border-cyberpunk-cyan/30 rounded-lg hover:border-cyberpunk-cyan/60 hover:shadow-neon-sm transition-all duration-300 hover:bg-cyberpunk-dark/20"
             >
-              {isMobileMenuOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </button>
+              <motion.div
+                animate={{ rotate: isMobileMenuOpen ? 180 : 0 }}
+                transition={{ duration: 0.3 }}
+              >
+                {isMobileMenuOpen ? (
+                  <X className="h-6 w-6" />
+                ) : (
+                  <Menu className="h-6 w-6" />
+                )}
+              </motion.div>
+            </motion.button>
           </div>
         </div>
       </div>
@@ -130,42 +151,70 @@ export function Navbar({ onOpenRegistration }: NavbarProps) {
           opacity: isMobileMenuOpen ? 1 : 0,
           height: isMobileMenuOpen ? "auto" : 0,
         }}
-        className="lg:hidden overflow-hidden bg-black/90 backdrop-blur-md border-t border-white/10"
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="lg:hidden overflow-hidden glassmorphism-dark border-t border-cyberpunk-magenta/20"
       >
         <div className="px-4 py-6 space-y-4">
-          {navItems.map((item) => (
-            <button
+          {navItems.map((item, index) => (
+            <motion.button
               key={item.name}
               onClick={() => {
                 scrollToSection(item.href);
                 setIsMobileMenuOpen(false);
               }}
-              className="block w-full text-left text-white/80 hover:text-white text-base font-medium py-2 border-b border-white/10 last:border-b-0"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ 
+                opacity: isMobileMenuOpen ? 1 : 0, 
+                x: isMobileMenuOpen ? 0 : -20 
+              }}
+              transition={{ 
+                duration: 0.3, 
+                delay: isMobileMenuOpen ? index * 0.1 : 0 
+              }}
+              className="block w-full text-left text-cyberpunk-ghost/80 hover:text-cyberpunk-magenta text-base font-orbitron font-medium py-3 px-4 border-b border-cyberpunk-magenta/20 last:border-b-0 hover:bg-cyberpunk-dark/30 hover:shadow-neon-sm rounded-lg transition-all duration-300"
             >
               {item.name}
-            </button>
+            </motion.button>
           ))}
 
           <div className="pt-4 space-y-3">
-            <a
+            <motion.a
               href="https://wa.me/1234567890"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-full text-sm font-medium transition-all duration-300 justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ 
+                opacity: isMobileMenuOpen ? 1 : 0, 
+                y: isMobileMenuOpen ? 0 : 20 
+              }}
+              transition={{ 
+                duration: 0.3, 
+                delay: isMobileMenuOpen ? navItems.length * 0.1 : 0 
+              }}
+              className="flex items-center space-x-2 bg-cyberpunk-green/20 border border-cyberpunk-green/40 hover:bg-cyberpunk-green/30 hover:border-cyberpunk-green/60 text-cyberpunk-green px-4 py-3 rounded-full text-sm font-orbitron font-medium transition-all duration-300 justify-center hover:shadow-neon-green"
             >
               <span>📱</span>
               <span>WhatsApp</span>
-            </a>
-            <button
+            </motion.a>
+            <motion.button
               onClick={() => {
                 onOpenRegistration();
                 setIsMobileMenuOpen(false);
               }}
-              className="flex items-center justify-center gradient-primary text-white px-4 py-3 rounded-full text-sm font-medium transition-all duration-300 w-full"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ 
+                opacity: isMobileMenuOpen ? 1 : 0, 
+                y: isMobileMenuOpen ? 0 : 20 
+              }}
+              transition={{ 
+                duration: 0.3, 
+                delay: isMobileMenuOpen ? (navItems.length + 1) * 0.1 : 0 
+              }}
+              className="flex items-center justify-center gradient-primary text-cyberpunk-dark px-4 py-3 rounded-full text-sm font-orbitron font-medium transition-all duration-300 w-full hover:shadow-neon-cyan"
             >
               <UserPlus className="h-4 w-4 mr-2" />
               <span>Register Now</span>
-            </button>
+            </motion.button>
           </div>
         </div>
       </motion.div>

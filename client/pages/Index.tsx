@@ -7,6 +7,8 @@ import { Prizes } from "../components/GameifiedPrizes";
 import { FAQ } from "../components/GameifiedFAQ";
 import { RegistrationPopover } from "../components/RegistrationPopover.jsx";
 import JudgeCard from "../components/JudgeCard";
+import CyberpunkBackgroundWrapper from "../components/CyberpunkBackgroundWrapper";
+import PerformanceOptimizedBackground from "../components/PerformanceOptimizedBackground";
 import { motion } from "framer-motion";
 import {
   Code,
@@ -203,12 +205,7 @@ export default function Index() {
   };
 
   return (
-    <div className="min-h-screen bg-hackhertz-dark">
-      {/* Fixed 3D Background - Disabled to fix yellow screen */}
-      {/* <Suspense fallback={<div />}>
-        <Hero3D />
-      </Suspense> */}
-
+    <PerformanceOptimizedBackground className="min-h-screen bg-hackhertz-dark">
       <div className="relative z-10">
         <Navbar onOpenRegistration={openRegistration} />
         <Hero onOpenRegistration={openRegistration} />
@@ -583,6 +580,6 @@ export default function Index() {
           onClose={closeRegistration}
         />
       </div>
-    </div>
+    </PerformanceOptimizedBackground>
   );
 }

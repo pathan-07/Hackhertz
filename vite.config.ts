@@ -8,7 +8,6 @@ export default defineConfig(() => ({
   server: {
     host: "::",
     port: 8080,
-    allowedHosts: true,
   },
   build: {
     outDir: "dist/spa",
